@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>RainMaster UI</title>
+  <link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+  <header>
+    <h1>🌿 RainMaster</h1>
+    <div class="sub">Device: <code><%= device.host %>:<%= device.port %></code></div>
+  </header>
+
+  <% if (error) { %>
+    <div class="alert error">Device error: <%= error %></div>
+  <% } %>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Status</h2>
+      <div id="status">
+        <% if (status) { %>
+          <div class="row">Soil: <b><%= status.soilPercent %>%</b></div>
+          <div class="row">Rain: <b class="<%= status.rain ? 'bad' : 'good' %>"><%= status.rain ? 'WET' : 'dry' %></b></div>
+          <div class="row">Wi-Fi RSSI: <%= status.wifiRSSI ?? '?' %> dBm</div>
+          <div class="row">Uptime: <%= status.uptime ?? '?' %> s</div>
+          <div class="zones">
+            <% (status.zones || []).forEach(z => { %>
+              <div class="zone <%= z.on ? 'on' : '' %>">Z<%= z.id %>: <%= z.on ? 'ON' : 'off' %></div>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <div class="row">No status yet.</div>
+        <% } %>
+      </div>
+      <button id="refresh">Refresh</button>
+    </section>
+
+    <section class="card card--wide">
+      <h2>Manual Control</h2>
+      <div class="zones-grid">
+        <% for (let i=1;i<=4;i++){ %>
+          <div class="zone-controls">
+            <div class="zone-label">Zone <%= i %></div>
+            <div class="btns">
+              <button data-zone="<%= i %>" data-state="on"  class="on">ON</button>
+              <button data-zone="<%= i %>" data-state="off" class="off">OFF</button>
+            </div>
+          </div>
+        <% } %>
+      </div>
+      <button id="alloff" class="danger">All OFF</button>
+    </section>
+
+    <section class="card">
+      <h2>Timed Run</h2>
+      <form id="runForm">
+        <label>
+          Zone
+          <select name="zone">
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+          </select>
+        </label>
+        <label>
+          Minutes
+          <input type="number" name="minutes" min="1" max="60" value="10" required/>
+        </label>
+        <button type="submit">Start</button>
+      </form>
+      <div class="note">Respects rain & soil lockouts.</div>
+    </section>
+
+    <section class="card card--wide">
+        <h2>Programs</h2>
+        <form id="programForm" class="row">
+            <input name="name" placeholder="Name (e.g., Morning Front)" required />
+            <select name="zone"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+            <input name="minutes" type="number" min="1" max="60" value="10" required />
+            <button type="submit">Add</button>
+        </form>
+        <div id="programList" class="list"></div>
+        </section>
+
+        <section class="card card--wide">
+        <h2>Policy</h2>
+        <div class="note">cisOne should respect these constraints. UI enforces them on /api/trigger.</div>
+        <form id="policyForm">
+            <div class="row">Min gap (minutes): <input type="number" name="min_gap_minutes" min="0" value="10"/></div>
+            <div class="row">Max daily minutes / zone: <input type="number" name="max_daily_minutes_per_zone" min="1" value="45"/></div>
+            <div class="row">
+            <label><input type="checkbox" name="respect_device_lockouts" checked /> Respect device soil/rain lockouts</label>
+            </div>
+            <div class="row">
+            <label>Windows JSON</label>
+            <textarea name="watering_windows" rows="6" style="width:100%; font-family:monospace;"></textarea>
+            </div>
+            <button type="submit">Save Policy</button>
+        </form>
+        </section>
+
+
+    <section class="card">
+      <h2>System</h2>
+      <button id="reboot" class="warn">Reboot Controller</button>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

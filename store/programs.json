@@ -1,0 +1,4 @@
+[
+  { "name": "Morning Front", "zone": 1, "minutes": 12 },
+  { "name": "Garden Beds",   "zone": 2, "minutes": 15 }
+]

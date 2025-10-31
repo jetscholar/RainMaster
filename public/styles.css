@@ -1,0 +1,69 @@
+:root { --bg:#0b0f14; --card:#111823; --muted:#6b7280; --text:#e5e7eb; --good:#22c55e; --bad:#ef4444; --warn:#f59e0b; --accent:#3b82f6; }
+*{ box-sizing:border-box; }
+body{ margin:0; font-family:system-ui,Segoe UI,Roboto,Ubuntu,Cantarell; color:var(--text); background:linear-gradient(180deg,#0a0e13,#0b1118 200px) fixed; }
+header{ padding:20px; border-bottom:1px solid #111; }
+h1{ margin:0; font-weight:700; letter-spacing:.3px; }
+.sub{ color:var(--muted); margin-top:4px; }
+
+.grid{ display:grid; gap:16px; padding:20px; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); }
+.card{ background:var(--card); border:1px solid #1b2533; border-radius:16px; padding:16px; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+.row{ margin:6px 0; color:#cbd5e1; }
+.zones{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.zone{ padding:6px 10px; border-radius:999px; border:1px solid #243244; font-weight:600; color:#9ca3af; }
+.zone.on{ background:rgba(59,130,246,.08); border-color:#1e40af; color:#dbeafe; }
+.good{ color:var(--good); font-weight:700; }
+.bad{ color:var(--bad); font-weight:700; }
+button{ background:#0f1720; color:#e5e7eb; border:1px solid #1f2937; padding:8px 12px; border-radius:10px; cursor:pointer; }
+button:hover{ border-color:#334155; }
+button.on{ border-color:#1d4ed8; }
+button.off{ border-color:#475569; }
+button.warn{ border-color:#f59e0b; }
+button.danger{ border-color:#ef4444; }
+.zones-grid{ display:grid; grid-template-columns: repeat(2,minmax(160px,1fr)); gap:10px; }
+.zone-controls{ display:flex; align-items:center; justify-content:space-between; border:1px solid #1f2a38; padding:10px; border-radius:12px; }
+.zone-label{ font-weight:700; color:#dbe1ea; }
+.btns{ display:flex; gap:8px; }
+form label{ display:flex; flex-direction:column; gap:6px; margin:8px 0; color:#d1d5db; }
+input, select{ background:#0d141d; color:#f3f4f6; border:1px solid #1f2937; padding:8px 10px; border-radius:8px; }
+.alert{ margin:16px 20px; padding:12px; border-radius:10px; }
+.alert.error{ background:#2a1212; border:1px solid #3b1818; }
+.note{ color:#94a3b8; margin-top:8px; font-size:.925rem; }
+#refresh{ margin-top:12px; }
+.toast{ position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:#0e1722; border:1px solid #203044; padding:10px 14px; border-radius:12px; }
+/* Make the Manual Control card span 2 columns on wider screens */
+@media (min-width: 900px) {
+  .card--wide { grid-column: span 2; }
+}
+
+/* Better wrapping inside the manual control grid */
+.zones-grid{
+  display:grid;
+  /* auto-fit to avoid overflow & fill row; slightly larger min to give buttons room */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap:10px;
+}
+
+/* Ensure internal items can shrink and wrap without spilling */
+.zone-controls{ 
+  min-width: 0;              /* allow children to shrink */
+  display:flex; align-items:center; justify-content:space-between;
+  border:1px solid #1f2a38; padding:10px; border-radius:12px;
+  gap:10px;
+}
+.zone-label{
+  flex:1 1 auto;
+  min-width:0;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.btns{
+  display:flex; gap:8px; flex-wrap:wrap;   /* wrap buttons on narrow widths */
+}
+
+/* optional: keep buttons compact */
+button{ white-space:nowrap; }
+
+.card--wide { grid-column: span 2; }
+@media (max-width: 899px){ .card--wide { grid-column: span 1; } }
+.list { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+.badge { padding:6px 10px; border:1px solid #243244; border-radius:999px; }
+textarea { background:#0d141d; color:#f3f4f6; border:1px solid #1f2937; border-radius:8px; }
